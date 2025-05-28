@@ -1,5 +1,7 @@
 import Express from 'express'
 import categoriasmock from "./routes/categoriasmock.js"
+import inicializarBase from './models/DBInit.js';
+import categoriasRouter from "./routes/categorias.js";
 //Crear servidor
 const app = Express();
 
@@ -9,14 +11,18 @@ app.get("/",(req,res) => {
 });
 
 
+
 //levantar servidor
 const port = 3000;
 app.locals.fechaInicio = new Date();
-app.use(categoriasmock)
+//app.use(categoriasmock);
+app.use(categoriasRouter);
 app.use(Express.json());
 
 
 
-app.listen(port, () =>{
-    console.log(`Sitio escuchando peticiones en el puerto ${port}`)
+inicializarBase().then(() => {
+    app.listen(port, () =>{
+    console.log(`Sitio escuchando peticiones en el puerto ${port}`);
+    });
 });

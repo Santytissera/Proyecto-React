@@ -87,7 +87,8 @@ router.put("/api/categoriasmock/:id",(req,res) =>{
     if(categoria){
         const {Nombre} = req.body;
         categoria.Nombre = Nombre;
-        res.json({message: "Categoria Actualizada"});
+        res.json({message: "Categoria Actualizada"}); 
+        
 
     }else{
         res.status(404).json({message: "Categoria no Encontrada"})
