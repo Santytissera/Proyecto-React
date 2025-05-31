@@ -1,7 +1,9 @@
 import Express from 'express'
+import cors from 'cors'
 import categoriasmock from "./routes/categoriasmock.js"
 import inicializarBase from './models/DBInit.js';
 import categoriasRouter from "./routes/categorias.js";
+import articulosRouter from "./routes/articulos.js";
 //Crear servidor
 const app = Express();
 
@@ -17,7 +19,13 @@ const port = 3000;
 app.locals.fechaInicio = new Date();
 //app.use(categoriasmock);
 app.use(categoriasRouter);
+app.use(articulosRouter);
 app.use(Express.json());
+app.use(
+    cors({
+        origin: "*", //  origin: 'https://dds-frontend.azurewebsites.net'
+    })
+);
 
 
 
