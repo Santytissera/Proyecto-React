@@ -20,7 +20,7 @@ router.get("/api/articulos", async function(req,res){
     const TamanioPagina = 10;
     const {count,rows} = await articulos.findAndCountAll({
         attributes:[
-            "IdArticulos",
+            "idArticulo",
             "Nombre",
             "Precio",
             "Stock",
@@ -40,16 +40,16 @@ router.get("/api/articulos/:id", async function(req, res){
 
     let items = await articulos.findOne({
         attributes:[
-            "IdArticulos",
+            "idArticulo",
             "Nombre",
             "Precio",
             "CodigoDeBarra",
-            "idCategoria",
+            "IdCategoria",
             "Stock",
             "FechaAlta",
             "Activo",
         ],
-        where:{IdArticulos : req.params.id},
+        where:{idArticulo : req.params.id},
     });
     res.json(items);
 });
@@ -81,16 +81,16 @@ router.put("/api/articulos/:id", async (req,res) => {
     try{
         let item = articulos.findOne({
             attributes:[
-                "IdArticulos",
+                "idArticulo",
                 "Nombre",
                 "Precio",
                 "CodigoDeBarra",
-                "idCategoria",
+                "IdCategoria",
                 "Stock",
                 "FechaAlta",
                 "Activo",
             ],
-            where:{IdArticulos : req.params.id},
+            where:{idArticulo : req.params.id},
         });
         if (!item){
             res.status(400).json({message: "Articulo no Encontrado" });
@@ -121,7 +121,7 @@ router.delete("/api/articulos/:id", async (req,res) => {
 
     if(bajaFisica){
         let filasBorradas = await articulos.destroy({
-            where: { IdArticulos : req.params.id},
+            where: { idArticulo : req.params.id},
         });
 
         if(filasBorradas == 1) res.sendStatus(200);
@@ -129,9 +129,9 @@ router.delete("/api/articulos/:id", async (req,res) => {
     }else{
         try{
             let data = await articulos.sequelize.query(
-                "UPDATE articulos SET Activo = case when Activo = 1 then 0 else 1 end WHERE idArticulo = :IdArticulo",
+                "UPDATE articulos SET Activo = case when Activo = 1 then 0 else 1 end WHERE idArticulo = :idArticulo",
                 {
-                    replacements: {IdArticulos: +req.params.id},
+                    replacements: {idArticulo: +req.params.id},
                 }
             );
             res.sendStatus(200);

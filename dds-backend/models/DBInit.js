@@ -7,7 +7,7 @@ import {dirname} from "node:path";
 
 async function inicializarBase(){
     try{
-        const archivo = dirname('./.data/pymes.db');
+        const archivo = dirname('./.data/pymes.bd');
         if(fs.existsSync(archivo)){
             return;
         }
@@ -203,7 +203,7 @@ async function DatosArticulos(){
     { ArticuloId: 187, Nombre: 'ESTUFA HALOGENA 4 VELAS KEN BROWN', Precio: 449.00, CodigoDeBarra: '0779811320135', IdCategoria: 7, Stock: 741, FechaAlta: '2017-01-28', Activo: true },
     { ArticuloId: 188, Nombre: 'ESTUFA HALOGENA ELECTROLUX 1600W SIN OSCILACION HAL18A', Precio: 499.00, CodigoDeBarra: '0779386200253', IdCategoria: 7, Stock: 632, FechaAlta: '2016-12-23', Activo: true },
     { ArticuloId: 189, Nombre: 'ESTUFA HALOGENA MAGIC 1200 W C1007', Precio: 189.00, CodigoDeBarra: '0779724533112', IdCategoria: 7, Stock: 518, FechaAlta: '2016-12-26', Activo: true },
-    { ArticuloId: 190, Nombre: 'PANEL 1000W ATMA', Precio: 99999.00, CodigoDeBarra: '0779696280631', IdCategoria: 7, Stock: 951, FechaAlta: '2017-01-17', Activo: true },
+    { ArticuloId: 190, Nombre: 'PANEL 1000W ATMA', Precio: 9999.00, CodigoDeBarra: '0779696280631', IdCategoria: 7, Stock: 951, FechaAlta: '2017-01-17', Activo: true },
     { ArticuloId: 191, Nombre: 'PANEL 2000 W NEGRO ENERGY SAVE', Precio: 1499.00, CodigoDeBarra: '0779814951036', IdCategoria: 7, Stock: 647, FechaAlta: '2016-12-20', Activo: true },
     { ArticuloId: 192, Nombre: 'PANEL 500 W ECOSOL', Precio: 1119.00, CodigoDeBarra: '0779813482029', IdCategoria: 7, Stock: 805, FechaAlta: '2017-01-18', Activo: true },
     { ArticuloId: 193, Nombre: 'PANEL 900W ECOSOL 1-502', Precio: 1869.00, CodigoDeBarra: '0779813482031', IdCategoria: 7, Stock: 726, FechaAlta: '2017-02-01', Activo: true },
@@ -215,6 +215,7 @@ async function DatosArticulos(){
     { ArticuloId: 199, Nombre: 'CAMARA DIGITAL C1433 SLVER GE', Precio: 899.00, CodigoDeBarra: '0084695100018', IdCategoria: 6, Stock: 528, FechaAlta: '2017-02-02', Activo: true },
     { ArticuloId: 200, Nombre: 'LIMPIADOR CD SV 8336 ONE FOR ALL', Precio: 55.00, CodigoDeBarra: '0871618404342', IdCategoria: 1, Stock: 508, FechaAlta: '2016-12-27', Activo: true },
     { ArticuloId: 201, Nombre: 'LIMPIADOR LCD SV 8410 ONE FOR ALL', Precio: 102.00, CodigoDeBarra: '0871618404333', IdCategoria: 1, Stock: 186, FechaAlta: '2017-02-02', Activo: true },
+      
   ]);
 }
 

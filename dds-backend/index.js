@@ -1,9 +1,12 @@
-import Express from 'express'
-import cors from 'cors'
-import categoriasmock from "./routes/categoriasmock.js"
+import Express from 'express';
+import cors from 'cors';
+import categoriasmock from "./routes/categoriasmock.js";
 import inicializarBase from './models/DBInit.js';
 import categoriasRouter from "./routes/categorias.js";
 import articulosRouter from "./routes/articulos.js";
+import seguridadRouter from "./routes/seguridad.js";
+import usuariosRouter from "./routes/usuarios.js";
+
 //Crear servidor
 const app = Express();
 
@@ -17,9 +20,11 @@ app.get("/",(req,res) => {
 //levantar servidor
 const port = 3000;
 app.locals.fechaInicio = new Date();
-//app.use(categoriasmock);
+app.use(categoriasmock);
 app.use(categoriasRouter);
 app.use(articulosRouter);
+app.use(seguridadRouter);
+app.use(usuariosRouter);
 app.use(Express.json());
 app.use(
     cors({
