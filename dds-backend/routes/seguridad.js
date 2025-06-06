@@ -19,17 +19,17 @@ const users = [
 
 let refreshTokens = [];
 
-router.post('/api/login', (req, res) => {
+ /*router.post('/api/login', (req, res) => {
   const { usuario, clave } = req.body;
   console.log(usuario, clave);
   res.send('Login recibido');
-});
+}); */
 
- /*router.post('/api/login',(req,res) => {
+router.post('/api/login',(req,res) => {
 
     const {usuario, clave} = req.body;
 
-   const user = users.find((u) =>{
+    const user = users.find((u) =>{
         return u.usuario === usuario && u.clave === clave;
     });
 
@@ -48,15 +48,15 @@ router.post('/api/login', (req, res) => {
 
         refreshTokens.push(refreshToken);
 
-        res.json({
+        res.status(200).json({
             accessToken,
             refreshToken,
             message: "Bienvendio "+ user.usuario + "(Rol: "+ user.rol + ")",
         });
     }else{
-        res.json({message:"usuario o clave incorrecto"});
+        res.status(401).json({message:"Usuario o clave incorrectos"});
     } 
-});*/
+});
 
 router.post("/api/logout", (req,res) => {
     let message = null;

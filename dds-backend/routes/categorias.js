@@ -22,7 +22,7 @@ router.get("/api/categorias/:id", async (req,res) =>{
                 idCategoria:{[Op.eq] : idCat}
             }
         })
-        res.json(categoria);
+        res.status(200).json(categoria);
     }catch(error){
         console.error(error);
         res.status(500).json({error:"Categoria no encontrada"})

@@ -8,18 +8,17 @@ const authenticateJWT = (req,res,next) =>{
 
     if(authHeader){
         const token = authHeader.split(" ")[1];
-
-        jwt.verify(token,accessTokenSecret,(err,user) =>{
+        jwt.verify(token, accessTokenSecret,(err,user) => {
             if(err){
-                return res.status(403).json({message:"token no es válido"});
+                return res.status(403).json({message:"Token no valido"})
             }
-
-            res.local.user = user;
+            res.locals.user = user;
             next();
         });
-    }else{
-        res.status(401).json({message: "Acceso denegado"});
+       
+    } else {
+        return res.status(401).json({message: "Acceso denegado"});
     }
-};
+;}
 
 export default {authenticateJWT, accessTokenSecret, refreshTokenSecret };

@@ -63,7 +63,7 @@ router.post("/api/articulos/", async (req,res) => {
             IdCategoria: req.body.IdCategoria,
             Stock: req.body.Stock,
             FechaAlta: req.body.FechaAlta,
-            Activo:req.body.Activo,
+            Activo: req.body.Activo,
         });
         res.status(200).json(item.dataValues);
     }catch(error){
@@ -79,7 +79,7 @@ router.post("/api/articulos/", async (req,res) => {
 
 router.put("/api/articulos/:id", async (req,res) => {
     try{
-        let item = articulos.findOne({
+        let item = await articulos.findOne({
             attributes:[
                 "idArticulo",
                 "Nombre",
@@ -90,8 +90,20 @@ router.put("/api/articulos/:id", async (req,res) => {
                 "FechaAlta",
                 "Activo",
             ],
-            where:{idArticulo : req.params.id},
+            where:{ idArticulo: req.params.id },
         });
+        /*let data = await articulos.update(
+            {
+                Nombre: req.body.Nombre,
+                Precio: req.body.Precio,
+                CodigoDeBarra: req.body.CodigoDeBarra,
+                IdCategoria: req.body.IdCategoria,
+                Stock: req.body.Stock,
+                FechaAlta: req.body.FechaAlta,
+                Activo: req.body.Activo,
+            },
+            {where:{ idArticulo: req.params.id } }  )*/
+       
         if (!item){
             res.status(400).json({message: "Articulo no Encontrado" });
             return;
@@ -105,6 +117,7 @@ router.put("/api/articulos/:id", async (req,res) => {
         item.Activo = req.body.Activo;
         await item.save();
         res.sendStatus(204);
+        
     }catch(error){
     if(error instanceof ValidationError){
         let messages = '';

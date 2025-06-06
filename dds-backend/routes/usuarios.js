@@ -12,9 +12,8 @@ router.get("/api/usuarios",
             if(user.rol !== "jefe"){
                 return res.status(403).json({message: "usuario no autorizado!"});
             }
-
             const items = await usuarios.findAll();
-            res.json(items);
+            res.status(200).json(items);
 
         }catch(error){
             console.error(error);
