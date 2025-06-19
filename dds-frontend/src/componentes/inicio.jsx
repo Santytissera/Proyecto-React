@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 function Inicio() {
 
   return (
@@ -6,10 +7,10 @@ function Inicio() {
         <p>Este ejemplo esta desarrollado por las siguientes tecnologias: </p>
         <p>Backend:  NodeJs, Express, WebApiRest,Swagger,Sequelize, SQlite y Javascript</p>
         <p>Frontend: Single Page Aplication, HTML, CSS, Bootstrap, NodeJs, Javascript y React </p>
-        <button className="btn btn-lg btn-primary">
-          <i className="fa fa-search"></i>
-            Ver Categorias
-        </button>
+        <Link to="/categorias" className="btn btn-lg btn-primary">
+          <i className="fa fa-search"> </i>  Ver Categorias
+        </Link>
+
     </div>
   );
 }
