@@ -1,4 +1,5 @@
 import arrayCategoria from '../datos-mock/categorias-mock';
+
 async function Buscar() {
      return arrayCategoria;
 }
