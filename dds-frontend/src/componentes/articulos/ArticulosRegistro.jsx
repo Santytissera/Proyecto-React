@@ -1,4 +1,5 @@
 import React from 'react'
+import {useForm} from "react-hook-form";
 export default function ArticulosRegistro({
     AccionABMC,
     Categorias,
@@ -6,9 +7,18 @@ export default function ArticulosRegistro({
     Grabar,
     Volver
 }) {
-    if (!Item) return null;
+
+    const{
+        register,
+        handleSubmit,
+        formState:{errors,touchedFields,isValid,isSubmitted},
+    } = useForm({values : Item});
+
+    const onSubmit = (data) => {
+        Grabar(data);
+    };
     return (
-        <form>
+        <form onSubmit={handleSubmit(onSubmit)}>
             <div className="container-fluid">
                 <fieldset disabled={AccionABMC === "C"}>
                     <div className="row">
@@ -17,12 +27,29 @@ export default function ArticulosRegistro({
                             </label>
                         </div>
                         <div className="col-sm-8 col-md-6">
-                            <input type="text"
-                                    name = "Nombre"
-                                    value={Item?.Nombre}
-                                    autoFocus
-                                    className="form-control"
-                                    />
+                            <input
+                            type="text"
+                            {...register("Nombre", {
+                                required: { value: true, message: "Nombre es requerido" },
+                                minLength: {
+                                value: 5,
+                                message: "Nombre debe tener al menos 5 caracteres",
+                                },
+                                maxLength: {
+                                value: 60,
+                                message: "Nombre debe tener como máximo 60 caracteres",
+                                },
+                            })}
+                            autoFocus
+                            className={
+                                "form-control " + (errors?.Nombre ? "is-invalid" : "")
+                            }
+                            />
+                            {errors?.Nombre && touchedFields.Nombre && (
+                            <div className="invalid-feedback">
+                                {errors?.Nombre?.message}
+                            </div>
+                            )}
                         </div>                 
                     </div>
                     <div className="row">
@@ -31,12 +58,25 @@ export default function ArticulosRegistro({
                             </label>
                         </div>
                         <div className="col-sm-8 col-md-6">
-                            <input type="number"
-                                    step=".01"
-                                    name = "Precio"
-                                    value={Item.Nombre}
-                                    className="form-control"
+                            <input
+                            type="number" 
+                            step=".01"
+                            {...register("Precio", {
+                                required: { value: true, message: "Precio es requerido" },
+                                min: {
+                                value: 0.01,
+                                message: "Precio debe ser mayor a 0",
+                                },
+                                max: {
+                                value: 99999.99,
+                                message: "Precio debe ser menor o igual a 99999.99",
+                                },
+                            })}
+                            className={
+                                "form-control " + (errors?.Precio ? "is-invalid" : "")
+                            }
                             />
+                            <div className="invalid-feedback">{errors?.Precio?.message}</div>
                         </div>                 
                     </div>
                     <div className="row">
@@ -45,11 +85,24 @@ export default function ArticulosRegistro({
                             </label>
                         </div>
                         <div className="col-sm-8 col-md-6">
-                            <input type="number"
-                                    name = "Stock"
-                                    value={Item.Stock}
-                                    className="form-control"
+                            <input
+                            type="number"
+                            {...register("Stock", {
+                                required: { value: true, message: "Stock es requerido" },
+                                min: {
+                                value: 0,
+                                message: "Stock debe ser mayor a 0",
+                                },
+                                max: {
+                                value: 99999,
+                                message: "Stock debe ser menor o igual a 999999",
+                                },
+                            })}
+                            className={
+                                "form-control " + (errors?.Stock ? "is-invalid" : "")
+                            }
                             />
+                            <div className="invalid-feedback">{errors?.Stock?.message}</div>
                         </div>                 
                     </div>
                     <div className="row">
@@ -58,11 +111,26 @@ export default function ArticulosRegistro({
                             </label>
                         </div>
                         <div className="col-sm-8 col-md-6">
-                            <input type="text"
-                                    name = "CodigoDeBarra"
-                                    value={Item.CodigoDeBarra}
-                                    className="form-control"
+                            <input
+                            type="text"
+                            {...register("CodigoDeBarra", {
+                                required: {
+                                value: true,
+                                message: "Codigo De Barra es requerido",
+                                },
+                                pattern: {
+                                value: /^[0-9]{13}$/,
+                                message:
+                                    "Codigo De Barra debe ser un número, de 13 dígitos",
+                                },
+                            })}
+                            className={
+                                "form-control" + (errors?.CodigoDeBarra ? " is-invalid" : "")
+                            }
                             />
+                            <div className="invalid-feedback">
+                                {errors?.CodigoDeBarra?.message}
+                            </div>
                         </div>                 
                     </div>
                     <div className="row">
@@ -70,14 +138,25 @@ export default function ArticulosRegistro({
                             <label htmlFor="IdCategoria" className="col-form-label">Categoria <span className="text-danger">*</span>:</label>
                         </div>
                         <div className="col-sm-8 col-md-6">
-                            <select name="IdCategoria" className='form-control' value={Item?.IdCategoria}>
-                                <option value="" key={1}></option>
-                                {Categorias?.map((x) => (
-                                    <option value={x.IdCategoria} key={x.IdCategoria}>
-                                        {x.Nombre}
-                                    </option>
-                                ))}
+                            <select
+                            {...register("IdCategoria", {
+                                required: { value: true, message: "Categoria es requerido" },
+                            })}
+                            className={
+                                "form-control " +
+                                (errors?.IdCategoria ? "is-invalid" : "")
+                            }
+                            >
+                            <option value="" key={1}></option>
+                            {Categorias?.map((x) => (
+                                <option value={x.IdCategoria} key={x.IdCategoria}>
+                                {x.Nombre}
+                                </option>
+                            ))}
                             </select>
+                            <div className="invalid-feedback">
+                            {errors?.IdCategoria?.message}
+                            </div>
                         </div>
                     </div>
                     <div className="row">
@@ -85,23 +164,18 @@ export default function ArticulosRegistro({
                             <label htmlFor="FechaAlta" className="col-form-label">Fecha Alta <span className="text danger">*</span>:</label>
                         </div>
                         <div className="col-sm-8 col-md-6">
-                            <input type="date"
-                             className="form-control"
-                             name='FechaAlta'
-                             value={Item?.FechaAlta}
-                            />                        
-                        </div>
-                    </div>
-                    <div className="row">
-                        <div className="col-sm-4 col-md-3 offset-md-1">
-                            <label htmlFor="FechaAlta" className="col-form-label">Fecha Alta <span className="text danger">*</span>:</label>
-                        </div>
-                        <div className="col-sm-8 col-md-6">
-                            <input type="date"
-                             className="form-control"
-                             name='FechaAlta'
-                             value={Item?.FechaAlta}
-                            />                        
+                            <input
+                            type="date"
+                            {...register("FechaAlta", {
+                                required: { value: true, message: "Fecha Alta es requerido" }
+                            })}
+                            className={
+                                "form-control " + (errors?.FechaAlta ? "is-invalid" : "")
+                            }
+                            />
+                            <div className="invalid-feedback">
+                            {errors?.FechaAlta?.message}
+                            </div>
                         </div>
                     </div>
                     <div className="row">
@@ -109,9 +183,8 @@ export default function ArticulosRegistro({
                             <label htmlFor="Activo" className="col-form-label">Activo<span className="text danger">*</span>:</label>
                         </div>
                         <div className="col-sm-8 col-md-6">
-                            <select name="Activo"
+                            <select  {...register("Activo")}
                             className='form-control'
-                            value={Item?.Activo}
                             disabled
                             >
                                 <option value={null}></option>
@@ -139,11 +212,12 @@ export default function ArticulosRegistro({
                         </button>
                     </div>
                 </div>
-
+                {!isValid && isSubmitted && (
                 <div className="row alert alert-danger mensajesAlert">
                     <i className="fa fa-exclamation-sign"></i>
-                    Revisar los datos ingresados
+                    Revisar los datos ingresados...
                 </div>
+                )}
             </div>
         </form>
     );

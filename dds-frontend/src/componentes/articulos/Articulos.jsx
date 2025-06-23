@@ -3,7 +3,10 @@ import moment from "moment";
 import ArticulosBuscar from "./ArticulosBuscar";
 import ArticulosRegistro from './ArticulosRegistro';
 import ArticulosListado from './ArticulosListado';
-import categoriasMockService from "../../services/categorias-mock.service.js";
+import { articulosService } from "../../services/articulos.service.js";
+import { categoriasService } from "../../services/categorias.service.js";
+import modalDialogService from '../../services/modalDialog.service.js';
+// import categoriasMockService from "../../services/categorias-mock.service.js";
 
   function Articulos(){
     const TituloAccionABMC = {
@@ -27,51 +30,37 @@ import categoriasMockService from "../../services/categorias-mock.service.js";
 
     useEffect(() => {
         async function BuscarCategorias(){
-            let data = await categoriasMockService.Buscar();
+            let data = await categoriasService.Buscar();
             setCategorias(data);
         }
         BuscarCategorias();
     },[])
 
-    async function Buscar(){
-        setAccionABMC("L");
-        setItems([
-            {
-                IdArticulo: 108,
-                Nombre: "ADAPTADOR USB WIFI TL-WN722N",
-                Precio: 219.0,
-                CodigoDeBarra: "0693536405046",
-                IdCategoria: 9,
-                Stock: 898,
-                FechaAlta: "2017-01-23T00:00:00",
-                Activo: false,
-            },
-            {
-                IdArticulo: 139,
-                Nombre: "AIRE ACONDICIONADO DAEWOO 3200FC DWT23200FC",
-                Precio: 5899.0,
-                CodigoDeBarra: "0779816944014",
-                IdCategoria: 7,
-                Stock: 668,
-                FechaAlta: "2017-01-04T00:00:00",
-                Activo: true,
-            },
+    async function Buscar(_pagina){
+        if(_pagina && _pagina !== Pagina){
+            setPagina(_pagina);
+        }
+        else{
+            _pagina = Pagina;
+        }
+        modalDialogService.BloquearPantalla(true);
 
-        ]);
-        setRegistrosTotal(2);
-        setPaginas([1])
-        alert("Buscando...");
+        const data = await articulosService.Buscar(Nombre,Activo,_pagina);
+        modalDialogService.BloquearPantalla(false);
+        setItems(data.Items);
+        setRegistrosTotal(data.RegistrosTotal);
+        const arrPaginas = [];
+        for (let i = 1; i<= Math.ceil(data.RegistrosTotal / 10); i++){
+            arrPaginas.push(i);
+        }
+        setPaginas(arrPaginas);
+        modalDialogService.Alert("Buscando...");
     }
 
     async function BuscarPorId(item,AccionABMC){
+        const data = await articulosService.BuscarPorId(item);
+        setItem(data);
         setAccionABMC(AccionABMC);
-        setItem(item);
-        if(AccionABMC === "C"){
-            alert("Consultando...");
-        }
-        if(AccionABMC === "M"){
-            alert("Preparando la Modificacion...");
-        }
     }
 
     function Consultar(item){
@@ -80,7 +69,7 @@ import categoriasMockService from "../../services/categorias-mock.service.js";
 
     function Modificar(item){
         if(!item.Activo){
-            alert("No puede modificarse un registro Inactivo.");
+            modalDialogService.Alert("No puede modificarse un registro Inactivo.");
             return;
         }
 
@@ -99,7 +88,7 @@ import categoriasMockService from "../../services/categorias-mock.service.js";
             FechaAlta: moment(new Date()).format("YYYY-MM-DD"),
             Activo: true,
         });
-        alert("preparando el Alta");
+        //alert("preparando el Alta");
     }
 
     function Imprimir(){
@@ -108,20 +97,34 @@ import categoriasMockService from "../../services/categorias-mock.service.js";
     }
 
     async function ActivarDesactivar(item){
-        const resp = window.confirm(
-            "Esta seguro que quiere "+ (item.Activo ? "desactivar" : "Activar") + " el registro?" 
+        modalDialogService.Confirm(
+            "Esta seguro que quiere "+ (item.Activo ? "desactivar" : "Activar") + " el registro?" ,
+            undefined,
+            undefined,
+            undefined,
+            async () => {
+                await articulosService.ActivarDesactivar(item);
+                await Buscar();
+            }
         );
-        if(resp){
-            alert("Activando/Desactivando...");
-        }
     }
 
     async function Grabar(item){
-        alert(
-            "Registro " + (AccionABMC === "A" ? "Agregado" : "Modificado") + " Correctamente."
-        );
-
+        try {
+            await articulosService.Grabar(item)
+            
+        } catch (error) {
+            alert(error?.response?.data?.messagge ?? error.toString())
+            return;
+        }
+        await Buscar();
         Volver();
+
+        setTimeout(() => {
+            alert("Registro " +
+                (AccionABMC === "A" ? "agregado" : "modificado") + " Correctamente. "
+            );
+        },0);
     }
 
     function Volver(){
@@ -172,4 +175,4 @@ import categoriasMockService from "../../services/categorias-mock.service.js";
     </div>
   );
 }
-export { Articulos };
+export default Articulos ;
