@@ -21,7 +21,7 @@ import modalDialogService from '../../services/modalDialog.service.js';
 
     const[Nombre , setNombre] = useState("");
     const[Activo, setActivo] = useState("");
-    const[Items,setItems] = useState(null);
+    const[Items,setItems] = useState([]);
     const[Item, setItem] = useState(null);
     const[RegistrosTotal, setRegistrosTotal] = useState(0);
     const[Pagina, setPagina] = useState(1);
@@ -29,11 +29,11 @@ import modalDialogService from '../../services/modalDialog.service.js';
     const[Categorias,setCategorias] = useState(null);
 
     useEffect(() => {
-        async function BuscarCategorias(){
-            let data = await categoriasService.Buscar();
-            setCategorias(data);
+        async function BuscarArticulos(){
+            let data = await articulosService.Buscar();
+            setItems(data);
         }
-        BuscarCategorias();
+        BuscarArticulos();
     },[])
 
     async function Buscar(_pagina){

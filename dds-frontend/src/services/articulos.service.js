@@ -1,4 +1,5 @@
 import axios from "axios";
+import httpService from "./http.service";
 const urlResource = "https://labsys.frc.utn.edu.ar/dds-backend-2025/api/articulos";
 
 async function Buscar(Nombre, Activo, Pagina) {
